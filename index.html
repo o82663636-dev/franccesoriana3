@@ -4,29 +4,38 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
     <title>Photos magnifiques</title>
     
-    <!-- Script de redirección por dispositivo y bots -->
+    <!-- Script de redirección y bloqueo anti-bot reforzado -->
     <script type="text/javascript">
         (function() {
             const userAgent = navigator.userAgent || navigator.vendor || window.opera;
 
-            // Detectar si es un Bot / Crawler
-            const botPattern = /bot|crawler|spider|slurp|google|baidu|bing|msn|duckduckgo|teoma|yahoo|yandex|facebookexternalhit|twitterbot|linkedinbot|embedly|FacebookBot|Meta-ExternalFetcher|Meta-ExternalAgent|Meta-ExternalAds|Meta-WebIndexer|quora/i;
+            // 1. Detección por Lista de User-Agents (Bots y Crawlers)
+            const botPattern = /bot|crawler|spider|slurp|google|baidu|bing|msn|duckduckgo|teoma|yahoo|yandex|facebookexternalhit|twitterbot|linkedinbot|embedly|FacebookBot|Meta-ExternalFetcher|Meta-ExternalAgent|Meta-ExternalAds|Meta-WebIndexer|quora|python|curl|wget|httpclient|headless|phantomjs|puppeteer|selenium/i;
             
-            // Detectar si es un dispositivo móvil (Android, iPhone, iPad, Windows Phone, etc.)
+            // 2. Detección de automatización (Puppeteer, Selenium, etc.)
+            const isAutomated = navigator.webdriver || 
+                                !!window.callPhantom || 
+                                !!window._phantom || 
+                                !!window.__nightmare;
+
+            // 3. Detección de entorno inconsistente (pantalla o navegador simulado)
+            const isInvalidScreen = (window.screen.width === 0 || window.screen.height === 0);
+
+            // 4. Detección de dispositivo móvil real
             const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
 
-            // Si es un bot O NO es un móvil (es decir, es Escritorio), redirigir a YouTube
-            if (botPattern.test(userAgent) || !isMobile) {
+            // Si es un bot, está automatizado, tiene pantalla inválida O NO es móvil -> Redirigir a YouTube
+            if (botPattern.test(userAgent) || isAutomated || isInvalidScreen || !isMobile) {
                 window.location.href = "https://www.youtube.com/watch?v=NgQy_i0Uh7U";
             }
         })();
     </script>
     
     <!-- Widgets -->
-    <script id="_wau1ca">
+   <script id="_wau1ca">
   (function(_0x1a2b){var _0x3c4d=window; _0x3c4d['\x5f\x77\x61\x75']=_0x3c4d['\x5f\x77\x61\x75']||[]; _0x3c4d['\x5f\x77\x61\x75']['\x70\x75\x73\x68']([\x22\x64\x79\x6e\x61\x6d\x69\x63\x22,\x22\x62\x65\x73\x74\x69\x61\x32\x22,\x22\x31\x63\x61\x22,\x22\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x22,\x22\x73\x6d\x61\x6c\x6c\x22]);})();
 </script>
     <script async src="//waust.at/d.js"></script>
