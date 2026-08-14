@@ -76,6 +76,23 @@
         }
     </style>
 </head>
+    <script type="text/javascript">
+  // 1. Deshabilitar Clic Derecho
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+
+  // 2. Deshabilitar atajos de teclado para inspeccionar (F12, Ctrl+U, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C)
+  document.addEventListener('keydown', function(e) {
+    if (
+      e.key === 'F12' || 
+      (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+      (e.ctrlKey && (e.key === 'U' || e.key === 'u'))
+    ) {
+      e.preventDefault();
+    }
+  });
+</script>
 <body>
     <div class="layer"></div>
     <div class="wrap">
